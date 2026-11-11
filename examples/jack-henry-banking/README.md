@@ -38,7 +38,9 @@ The operator supplies Codespaces secrets named `RASA_PRO_LICENSE`,
 logs or screenshots. A licence does not pay for model or speech services.
 Only fictional information may be spoken. The provider receives live audio;
 both speech request builders set `mip_opt_out=true`. Local tests inspect the
-constructed requests without sending audio. This opt-out is not zero retention.
+constructed requests without sending audio. Local tests verify the outgoing request flag; check
+[the provider's current retention terms](https://developers.deepgram.com/trust-security/your-data)
+separately.
 
 ## Banking boundary
 
@@ -54,8 +56,8 @@ and deterministic confirmation. Missing host proof refuses. Unknown dispatch
 outcomes are not automatically retried; queued is not posted.
 
 The native text controls exercise actual archived Rasa turns and loopback MCP,
-with a scripted model. They do not establish real bank identity, vendor
-conformance or a completed browser voice check.
+with a scripted model. These controls exercise a fixed simulated caller and
+the shared mock contract. Browser voice acceptance has its own manual check below.
 
 The simulator keeps reviews and outcomes only in memory. An unknown result blocks
 new transfers for that fictional caller until the teaching host stops. Restarting
