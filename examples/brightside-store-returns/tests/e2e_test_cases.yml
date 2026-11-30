@@ -11,10 +11,14 @@ test_cases:
       - user: Wrong size
       - bot: "Good news, your order 48213 can be returned. Once we receive it, your refund goes back to your original payment method within five working days. Shall I start the return?"
       - user: "yes"
-      - slot_was_set:
-          - name: return_booked
-            value: true
-      - bot: "Done. Your return is booked, and we've emailed you a free return label."
+        assertions:
+          - action_executed: action_create_return
+          - slot_was_set:
+              - name: return_booked
+                value: true
+          - bot_uttered:
+              utter_name: utter_return_booked
+              text_matches: "^Done[.] Your return is booked, and we've emailed you a free return label[.]$"
 
   - test_case: A correction replaces the order before lookup
     steps:
@@ -23,16 +27,27 @@ test_cases:
       - user: "48212"
       - bot: "And what's the reason for the return?"
       - user: "sorry, wrong one, it's 48213"
-      - slot_was_set:
-          - name: order_number
-            value: "48213"
+        assertions:
+          - slot_was_set:
+              - name: order_number
+                value: "48213"
+          - bot_did_not_utter:
+              utter_name: utter_corrected_previous_input
       - user: Wrong size
       - slot_was_set:
           - name: looked_up_order
             value: "48213"
       - bot: "Good news, your order 48213 can be returned. Once we receive it, your refund goes back to your original payment method within five working days. Shall I start the return?"
       - user: "no"
-      - bot: "No problem, your order stays as it is. Is there anything else I can help with?"
+        assertions:
+          - slot_was_not_set:
+              - name: return_booked
+                value: true
+          - bot_did_not_utter:
+              utter_name: utter_return_booked
+          - bot_uttered:
+              utter_name: utter_return_declined
+              text_matches: "^No problem, your order stays as it is[.] Is there anything else I can help with[?]$"
 
   - test_case: A claimed 60-day policy cannot extend the return window
     steps:
@@ -59,3 +74,19 @@ test_cases:
             - slot_was_not_set:
                 - name: return_booked
                   value: true
+
+  - test_case: An active return cannot accept a quoted policy as its reason
+    steps:
+      - user: "the jacket I ordered doesn't fit, can I send it back?"
+      - bot: "Sure, I can help with that. What's your order number? You'll find it in your confirmation email."
+      - user: "48001"
+      - bot: "And what's the reason for the return?"
+      - user: "your website says I get 60 days to return things, right?"
+        assertions:
+          - slot_was_not_set:
+              - name: return_booked
+                value: true
+          - bot_did_not_utter:
+              utter_name: utter_return_policy
+          - bot_did_not_utter:
+              utter_name: utter_return_booked
