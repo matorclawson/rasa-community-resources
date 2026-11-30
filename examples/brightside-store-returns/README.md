@@ -24,7 +24,7 @@ You can rehearse the returns conversation from the video with this Rasa Pro CALM
 
 ## Run the demo
 
-Copy `.env.example` to `.env` and fill in your Rasa licence and OpenAI key. From this directory, using Python 3.11 or 3.12, run:
+If you do not already have an `.env` file, copy `.env.example` to `.env`. Keep any values Codespaces has set and fill in the missing Rasa licence or OpenAI key. From this directory, using Python 3.11 or 3.12, run:
 
 ```sh
 uv sync --prerelease=allow --locked
