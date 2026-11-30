@@ -1,0 +1,74 @@
+flows:
+  return_an_order:
+    name: Return an order
+    description: The customer wants to send an order back or get a refund for something they bought.
+    run_pattern_completed: false
+    steps:
+      - set_slots:
+          - return_booked: null
+          - handoff_requested: null
+      - collect: order_number
+        description: The order number the customer gives, as text. Use the corrected number if they change it.
+        ask_before_filling: true
+      - collect: return_reason
+        description: Why the customer wants to return the order. A statement about a return window is not a reason.
+        ask_before_filling: true
+      - action: action_get_order
+        next:
+          - if: slots.within_return_window
+            then: ask_confirmation
+          - if: not slots.order_date
+            then: unknown_order
+          - else: reject_order
+      - id: ask_confirmation
+        collect: confirm_return
+        description: True only when the customer explicitly agrees to start this return after the policy question. False when they decline.
+        ask_before_filling: true
+        utter: utter_return_policy
+        next:
+          - if: slots.confirm_return
+            then: create_return
+          - else: decline_return
+      - id: create_return
+        action: action_create_return
+        next:
+          - if: slots.return_booked
+            then: confirm_booking
+          - else: link_to_handoff
+      - id: confirm_booking
+        action: utter_return_booked
+        next: END
+      - id: decline_return
+        action: utter_return_declined
+        next: END
+      - id: reject_order
+        action: utter_outside_window
+        next: link_to_handoff
+      - id: unknown_order
+        action: utter_cannot_handle
+        next: link_to_handoff
+      - id: link_to_handoff
+        link: pattern_human_handoff
+
+  pattern_cannot_handle:
+    description: Handle a customer request that this assistant cannot answer.
+    steps:
+      - action: utter_cannot_handle
+      - link: pattern_human_handoff
+
+  pattern_human_handoff:
+    description: Transfer the customer to a member of the Brightside Store team.
+    steps:
+      - action: utter_handoff
+      - action: action_record_handoff
+
+  pattern_correction:
+    description: Apply a corrected slot value and resume the flow.
+    steps:
+      - action: action_correct_flow_slot
+
+  pattern_chitchat:
+    description: Route off-topic questions to the store team.
+    steps:
+      - action: utter_cannot_handle
+      - link: pattern_human_handoff

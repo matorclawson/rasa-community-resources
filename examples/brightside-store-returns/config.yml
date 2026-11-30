@@ -1,0 +1,11 @@
+recipe: default.v1
+assistant_id: brightside-store-returns
+language: en
+pipeline:
+  - name: CompactLLMCommandGenerator
+    llm:
+      model_group: brightside_dialogue
+    flow_retrieval:
+      active: false
+policies:
+  - name: FlowPolicy
