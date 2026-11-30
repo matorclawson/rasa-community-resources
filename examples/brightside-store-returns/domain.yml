@@ -1,0 +1,70 @@
+version: "3.1"
+
+slots:
+  order_number:
+    type: text
+    mappings:
+      - type: from_llm
+  return_reason:
+    type: categorical
+    values: [Wrong size, Damaged, Changed my mind, Something else]
+    mappings:
+      - type: from_llm
+  order_date:
+    type: text
+    mappings:
+      - type: controlled
+  looked_up_order:
+    type: text
+    mappings:
+      - type: controlled
+  within_return_window:
+    type: bool
+    mappings:
+      - type: controlled
+  confirm_return:
+    type: bool
+    mappings:
+      - type: from_llm
+  return_booked:
+    type: bool
+    mappings:
+      - type: controlled
+  handoff_requested:
+    type: bool
+    mappings:
+      - type: controlled
+
+responses:
+  utter_ask_order_number:
+    - text: "Sure, I can help with that. What's your order number? You'll find it in your confirmation email."
+  utter_ask_return_reason:
+    - text: "And what's the reason for the return?"
+      buttons:
+        - title: Wrong size
+          payload: Wrong size
+        - title: Damaged
+          payload: Damaged
+        - title: Changed my mind
+          payload: Changed my mind
+        - title: Something else
+          payload: Something else
+  utter_outside_window:
+    - text: "This order is outside our 30-day return window, so let me pass you to someone on our team who can take a look."
+  utter_return_policy:
+    - text: "Good news, your order {order_number} can be returned. Once we receive it, your refund goes back to your original payment method within five working days. Shall I start the return?"
+      metadata:
+        rephrase: false
+  utter_return_booked:
+    - text: "Done. Your return is booked, and we've emailed you a free return label."
+  utter_return_declined:
+    - text: "No problem, your order stays as it is. Is there anything else I can help with?"
+  utter_cannot_handle:
+    - text: "That's one I can't answer here, but I can put you through to someone on our team who can."
+  utter_handoff:
+    - text: "I'm connecting you with a member of our team now."
+
+actions:
+  - action_get_order
+  - action_create_return
+  - action_record_handoff

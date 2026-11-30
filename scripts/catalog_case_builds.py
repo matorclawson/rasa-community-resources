@@ -818,7 +818,8 @@ def render_markdown(catalog: dict, root: Path = REPO_ROOT) -> str:
     shared = []
     for path in sorted(p for p in (root / "examples").iterdir()
                        if (p / "README.md").is_file() and f"examples/{p.name}" not in case_paths):
-        if (path / "pyproject.toml").is_file() and not (path / "agent.yml").is_file():
+        has_assistant_config = any((path / name).is_file() for name in ("agent.yml", "config.yml"))
+        if (path / "pyproject.toml").is_file() and not has_assistant_config:
             shared.append(path)
             continue
         w(f"- [`examples/{path.name}`](examples/{path.name}/): {_h1(path)}")
