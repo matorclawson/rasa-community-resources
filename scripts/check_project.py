@@ -153,12 +153,42 @@ def _has_license() -> bool:
     return bool(value) and not value.startswith("your-") and value.count(".") == 2
 
 
-def runtime_probes(expected: str) -> tuple[str, str]:
+CALM_SOURCE_PROBE = """
+from pathlib import Path
+import yaml
+
+def mapping(path):
+    document = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(document, dict):
+        raise ValueError(f"{path}: expected a YAML mapping")
+    return document
+
+config = mapping(Path("config.yml"))
+if not any(policy.get("name") == "FlowPolicy" for policy in config.get("policies", [])):
+    raise ValueError("config.yml: CALM requires FlowPolicy")
+mapping(Path("endpoints.yml"))
+domain_path = Path("domain.yml")
+if not domain_path.is_file():
+    domain_path = Path("domain.yaml")
+mapping(domain_path)
+flows = [
+    mapping(path).get("flows")
+    for path in sorted(Path("data").rglob("*"))
+    if path.suffix in (".yml", ".yaml") and path.is_file()
+]
+if not any(isinstance(group, dict) and group for group in flows):
+    raise ValueError("data/: no CALM flows found")
+"""
+
+
+def runtime_probes(expected: str, *, calm: bool = False) -> tuple[str, str]:
     """Use the namespace shipped by the pinned engine, with no newer-pin fallback.
 
     The 3.20.0.dev1 rename left frozen 3.19 projects on rasa.calm_v2.
     """
     engine = 'rasa.calm_v2' if expected.startswith('3.19.') or expected == '3.20.0.dev0' else 'rasa.mantle'
+    if calm:
+        engine = "rasa.core"
     version_probe = f"""
 import importlib.metadata
 import importlib.util
@@ -173,6 +203,8 @@ if importlib.util.find_spec("{engine}") is None:
     sys.exit(3)
 print(actual)
 """
+    if calm:
+        return version_probe, CALM_SOURCE_PROBE
     validate_probe = f"""
 import logging
 logging.disable(logging.WARNING)
@@ -235,7 +267,9 @@ def check_project(
             return 1
 
     # Assert the exact installed version and that version's engine namespace.
-    version_probe, validate_probe = runtime_probes(expected)
+    calm = not (project / "agent.yml").is_file() and (project / "config.yml").is_file()
+    version_probe, validate_probe = runtime_probes(expected, calm=calm)
+    validation = "CALM source structure" if calm else "validate_project"
     try:
         proc = subprocess.run(
             [uv, "run", "--locked", "python", "-c", version_probe],
@@ -252,7 +286,7 @@ def check_project(
         return 1
 
     try:
-        info("validate_project")
+        info(validation)
         subprocess.run(
             [uv, "run", "--locked", "python", "-c", validate_probe],
             cwd=project,
@@ -261,9 +295,9 @@ def check_project(
             text=True,
             env=env,
         )
-        ok("validate_project passed")
+        ok(f"{validation} passed")
     except subprocess.CalledProcessError as exc:
-        fail("validate_project failed")
+        fail(f"{validation} failed")
         detail = (exc.stderr or exc.stdout or "").strip()
         if detail:
             print(detail, file=sys.stderr)

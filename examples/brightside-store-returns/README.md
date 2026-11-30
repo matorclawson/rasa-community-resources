@@ -27,7 +27,7 @@ You can rehearse the returns conversation from the video with this Rasa Pro CALM
 Copy `.env.example` to `.env` and fill in your Rasa licence and OpenAI key. From this directory, using Python 3.11 or 3.12, run:
 
 ```sh
-uv sync --locked
+uv sync --locked --prerelease=allow
 uv run python -m unittest discover -s tests
 uv run --env-file .env rasa train
 uv run --env-file .env rasa test e2e tests/e2e_test_cases.yml
