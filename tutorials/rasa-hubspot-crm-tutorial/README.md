@@ -203,8 +203,8 @@ This tutorial used to end with a promise:
 > REST. When MCP lands, the same three skills can keep their instructions and
 > swap `tools/crm.py` for imported remote tools.
 
-MCP has landed, and the promise held. `rasa-pro 3.22.3` connects to
-`mcp_servers:` and resolves `import_tools: mcp/<server>:<tool>` at model load.
+The recorded run used `rasa-pro 3.21.0.dev5`, which connected to  <!-- rasa-version-ignore: historical measurement -->
+`mcp_servers:` and resolved `import_tools: mcp/<server>:<tool>` at model load.
 The three skills now run against a remote MCP server **with their instructions
 unchanged**.
 
