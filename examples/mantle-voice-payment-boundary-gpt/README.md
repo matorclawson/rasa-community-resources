@@ -265,8 +265,8 @@ cache (104,448 of 448,957).
    A speech-to-text engine subclass that removes card details before Rasa sees
    the transcript kept all of them clean (0 of 16 records, 0 model-request
    messages in the rescan).
-2. **Mantle's `incoming_message` and `outgoing_text` hook points never run on
-   rasa-pro 3.22.3.** They are declared, exported and validated
+2. **Mantle's `incoming_message` and `outgoing_text` hook points did not run in
+   the recorded Rasa Pro 3.21.0.dev5 calls.** In that version they are declared, exported and validated
    (`rasa.mantle.hooks`: `on_incoming_message`, `modify_incoming_message`,
    `on_outgoing_text`, `modify_outgoing_text`), but no code path dispatches
    them: outside `rasa/mantle/hooks/` nothing references either point. In
@@ -276,6 +276,8 @@ cache (104,448 of 448,957).
    A `modify_incoming_message` hook would be the natural place to strip card
    details from what the caller said; on this release it would silently do
    nothing, which is why the redaction lives in the speech-to-text engine.
+   Rasa Pro 3.22.3 renames the outgoing hook to `on_outgoing_message`.
+   The call counts above come from 3.21.0.dev5.
 3. **On voice, the model's text after a tool-sent receipt can be cut off,
    while the tracker records all of it.** Rasa logged
    `output_channel.response_delivery_failed` ("TTS response no longer accepts

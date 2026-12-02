@@ -30,8 +30,8 @@ Shop, a fictional retailer. It runs on OpenAI's `gpt-5.5-2026-04-23` with
 token yet, so it serves web chat over the REST and socket.io channels, and
 every recorded run is web chat over local REST. `integrations.yml` shows the
 `telegram` block to add once a bot exists. Rasa's Telegram channel needs
-aiogram, which `rasa-pro==3.22.3` installs only with its `channels`
-extra; this project's lock does not include it.
+aiogram. The recorded Rasa Pro 3.21.0.dev5 installation supplied it via
+the `channels` extra. The current lock does not include aiogram.
 
 The case's failure is one sentence: *the agent cancelled a subscription
 immediately when the member meant to stop its next renewal.* In this project
