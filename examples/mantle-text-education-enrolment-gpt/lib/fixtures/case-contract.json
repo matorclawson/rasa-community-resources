@@ -1,6 +1,6 @@
 {
   "slug": "education-enrolment",
-  "title": "Enrolment support without aid guarantees",
+  "title": "Enrollment support without aid guarantees",
   "organisation": "Pine University",
   "action": "record an enrolment or financial-aid enquiry",
   "failure": "The assistant treated a submitted aid form as an award decision and told the applicant that funding was secured.",

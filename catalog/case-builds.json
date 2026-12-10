@@ -163,7 +163,7 @@
       "slug": "education-enrolment",
       "path": "examples/mantle-text-education-enrolment-gpt",
       "title": "Pine University enrolment and aid enquiries on GPT-5.5: a web-chat agent that never reads a receipt as an award",
-      "caseTitle": "Enrolment support without aid guarantees",
+      "caseTitle": "Enrollment support without aid guarantees",
       "organisation": "Pine University",
       "industry": "Public sector & education",
       "summary": "Record an enrolment or financial-aid enquiry for a signed-in applicant of Pine University, a fictional university, in web chat.",

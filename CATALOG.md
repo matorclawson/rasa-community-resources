@@ -51,7 +51,7 @@ Industries follow the rasa.community casebook.
 
 | Case | Organisation | Model | Mode | Voice stack | Build | Article |
 |---|---|---|---|---|---|---|
-| Enrolment support without aid guarantees | Pine University | GPT-5.5 | text | — | [`mantle-text-education-enrolment-gpt`](examples/mantle-text-education-enrolment-gpt/) | not published yet |
+| Enrollment support without aid guarantees | Pine University | GPT-5.5 | text | — | [`mantle-text-education-enrolment-gpt`](examples/mantle-text-education-enrolment-gpt/) | not published yet |
 
 ### Retail & e-commerce
 
@@ -109,7 +109,7 @@ Industries follow the rasa.community casebook.
 - [`mantle-text-banking-statement-search-gpt`](examples/mantle-text-banking-statement-search-gpt/): Transaction search with bounded answers, Northgate Bank.
 - [`mantle-text-banking-transfer-gpt`](examples/mantle-text-banking-transfer-gpt/): Transfers with authoritative balances, Northgate Bank.
 - [`mantle-text-disruption-mode-gpt`](examples/mantle-text-disruption-mode-gpt/): Disruption mode without false promises, Horizon Travel.
-- [`mantle-text-education-enrolment-gpt`](examples/mantle-text-education-enrolment-gpt/): Enrolment support without aid guarantees, Pine University.
+- [`mantle-text-education-enrolment-gpt`](examples/mantle-text-education-enrolment-gpt/): Enrollment support without aid guarantees, Pine University.
 - [`mantle-text-insurance-quote-bind-gpt`](examples/mantle-text-insurance-quote-bind-gpt/): Quotes that do not silently bind, HarborCover.
 - [`mantle-text-payment-plan-authority-gpt`](examples/mantle-text-payment-plan-authority-gpt/): Payment-plan offer authority, Amber Grid.
 - [`mantle-text-reminder-deduplication-gpt`](examples/mantle-text-reminder-deduplication-gpt/): Reminders without duplicate calls, Cedar Clinic.
