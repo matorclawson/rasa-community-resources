@@ -44,7 +44,7 @@ local-asr = [
 [dependency-groups]
 # The runnable Rasa example keeps its existing default installation.
 # Installing this library as a dependency does not install this group.
-rasa = ["rasa-pro==3.21.0.dev5"]
+rasa = ["rasa-pro==3.22.0.dev3"]
 
 [tool.uv]
 default-groups = ["rasa"]

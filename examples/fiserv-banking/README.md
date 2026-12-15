@@ -17,7 +17,7 @@ Author:        Rasa Community contributors
 Assessed on:   11 November 2026, native text controls only
 Assessed by:   Automated native conversation and service tests
 Verified with: Scripted model, actual archived runtime and local MCP
-Installation:  rasa-pro 3.21.0.dev5, Python 3.12
+Installation:  rasa-pro 3.22.0.dev3, Python 3.12
 Audience:      Developers building banking voice assistants
 Time:          Not yet measured
 ```

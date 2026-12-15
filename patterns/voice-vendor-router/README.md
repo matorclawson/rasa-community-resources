@@ -13,7 +13,7 @@ Author:        Rod Rivera
 Assessed on:   2026-09-02
 Assessed by:   Rod Rivera
 Verified with: rasa-pro 3.20.0.dev6, Python 3.11+, uv  # rasa-version-ignore: historical assessment; current checks in COMPATIBILITY.json
-Installation:  rasa-pro 3.21.0.dev5 (automated check scope in COMPATIBILITY.json)
+Installation:  rasa-pro 3.22.0.dev3 (automated check scope in COMPATIBILITY.json)
 Audience:      Practitioners running voice agents who cannot afford one vendor to be single points of failure
 Time:          30–45 minutes
 ```
@@ -92,7 +92,7 @@ delegates to Rasa's own factories. `voicerouter/providers/` adds the rest.
 on 2026-09-29:
 
 - The first version opened its socket with the legacy
-  `websockets.connect(..., extra_headers=...)`. rasa-pro 3.21.0.dev5 resolves
+  `websockets.connect(..., extra_headers=...)`. rasa-pro 3.22.0.dev3 resolves
   websockets 15.0.1, where that raises `TypeError` on every call, so the agent
   never heard the caller. It now uses `websockets.asyncio.client.connect` with
   `additional_headers`, as Rasa's own engines do. The AssemblyAI adapter
@@ -696,7 +696,7 @@ surface Rasa actually uses is simpler and less fragile.
 The risk in that trade is a Rasa release using something new and the router
 failing mid-call. So the surface is **derived from the installed Rasa** rather
 than written down. It covers four kinds of use, because method calls alone are
-not enough: on rasa-pro 3.21.0.dev5 a check of calls alone passed while every
+not enough: on rasa-pro 3.22.0.dev3 a check of calls alone passed while every
 routed call died, first on `async with asr_engine, tts_engine:` (no
 `__aenter__`) and then on `asr_engine.config` (no attribute).
 

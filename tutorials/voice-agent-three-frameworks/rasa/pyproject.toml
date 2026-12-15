@@ -7,7 +7,7 @@ readme = "README.md"
 requires-python = ">=3.11,<3.13"
 dependencies = [
     "cedar-speech",
-    "rasa-pro==3.21.0.dev5",
+    "rasa-pro==3.22.0.dev3",
     # The shared Cedar Clinic domain, the same package the LangGraph and
     # Strands versions install.
     "cedar-clinic",

@@ -12,7 +12,7 @@
 Author:        Rasa Community
 Assessed on:   2026-10-04
 Assessed by:   Codex (tutorial source and publication-boundary review)
-Verified with: Python 3.12; uv.lock pins rasa-pro 3.21.0.dev5
+Verified with: Python 3.12; uv.lock pins rasa-pro 3.22.0.dev3
 ```
 
 Rasa Pro Mantle declares the send prerequisites and confirmation in skill configuration. Tools write the protected identity and selected medicine into memory.
